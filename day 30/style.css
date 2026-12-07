@@ -1,0 +1,322 @@
+
+/* IMPORTING GOOGLE FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+
+/* UNIVERSAL STYLING */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+:root {
+    --primary-color: #3b141c;
+    --secondary-color: #f3961c;
+    --white-color: #fff;
+    --dark-color: #252525;
+    --light-pink-color: #faf4f5;
+    --medium-gray-color: #ccc;
+
+    --font-size-s: 0.9rem;
+    --font-size-n: 1rem;
+    --font-size-m: 1.12rem;
+    --font-size-l: 1.5rem;
+    --font-size-xl: 2rem;
+    --font-size-xxl: 2.3rem;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --border-radius-s: 8px;
+    --border-radius-m: 30px;
+    --border-radius-circle: 50%;
+
+    --site-max-width: 1300px;
+}
+
+
+/* GENERAL STYLING */
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+img {
+    width: 100%;
+}
+
+.section-content {
+    margin: 0 auto;
+    padding: 0 20px;
+    max-width: var(--site-max-width);
+}
+
+
+/* NAVBAR STYLING */
+.navbar {
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    background: var(--primary-color);
+}
+
+.navbar .nav-logo .logo-text {
+    color: var(--white-color);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.navbar .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar .nav-menu .nav-link {
+    padding: 10px 18px;
+    color: var(--white-color);
+    font-size: var(--font-size-m);
+    border-radius: var(--border-radius-m);
+    transition: 0.3s ease;
+}
+
+.navbar .nav-menu .nav-link:hover {
+    color: var(--primary-color);
+    background: var(--secondary-color);
+}
+
+
+/* MOBILE MENU BUTTONS */
+.navbar #menu-open-button,
+.navbar #menu-close-button {
+    display: none;
+    color: var(--white-color);
+    font-size: var(--font-size-l);
+}
+
+
+/* HERO SECTION */
+.hero-section {
+    min-height: 100vh;
+    background: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--white-color);
+    padding-top: 80px;
+}
+
+.hero-section .section-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.hero-section .hero-details {
+    flex: 1;
+}
+
+.hero-section .hero-details .title {
+    font-size: var(--font-size-xxl);
+    color: var(--secondary-color);
+    font-family: "Miniver", sans-serif;
+}
+
+.hero-section .hero-details .subtitle {
+    margin-top: 8px;
+    max-width: 70%;
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+.hero-section .hero-details .description {
+    max-width: 70%;
+    margin: 24px 0 40px;
+    font-size: var(--font-size-m);
+}
+
+
+/* CTA BUTTONS */
+.hero-section .buttons {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 26px;
+    border: 2px solid var(--secondary-color);
+    color: var(--primary-color);
+    border-radius: var(--border-radius-m);
+    background: var(--secondary-color);
+    font-weight: var(--font-weight-medium);
+    transition: 0.3s ease;
+}
+
+.button:hover {
+    color: var(--white-color);
+    background: transparent;
+    border-color: var(--white-color);
+}
+
+
+/* CONTACT US BUTTON */
+.contact-us {
+    color: var(--white-color);
+    background: transparent;
+    border-color: var(--white-color);
+}
+
+.contact-us:hover {
+    color: var(--primary-color);
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+
+/* HERO IMAGE */
+.hero-section .hero-image-wrapper {
+    max-width: 500px;
+    margin-right: 30px;
+}
+
+
+/* RESPONSIVE DESIGN - TABLETS AND MOBILE */
+@media screen and (max-width: 900px) {
+
+    :root {
+        --font-size-m: 1rem;
+        --font-size-l: 1.3rem;
+        --font-size-xl: 1.8rem;
+        --font-size-xxl: 2rem;
+    }
+
+    /* MOBILE MENU BACKGROUND */
+    body.show-mobile-menu header::before {
+        content: "";
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 100%;
+        backdrop-filter: blur(5px);
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    /* NAVBAR */
+    .navbar {
+        padding: 20px;
+    }
+
+    .navbar #menu-open-button {
+        display: block;
+    }
+
+    /* MOBILE NAVIGATION MENU */
+    .navbar .nav-menu {
+        position: fixed;
+        left: -300px;
+        top: 0;
+        width: 300px;
+        height: 100vh;
+        background: var(--white-color);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 100px;
+        gap: 20px;
+        transition: left 0.3s ease;
+    }
+
+    /* OPEN MOBILE MENU */
+    body.show-mobile-menu .navbar .nav-menu {
+        left: 0;
+    }
+
+    /* CLOSE MENU BUTTON */
+    .navbar #menu-close-button {
+        display: block;
+        position: absolute;
+        top: 25px;
+        right: 25px;
+        color: var(--dark-color);
+    }
+
+    /* MOBILE NAV LINKS */
+    .navbar .nav-menu .nav-link {
+        color: var(--dark-color);
+        display: block;
+        font-size: var(--font-size-l);
+        margin-top: 10px;
+    }
+
+    /* HERO SECTION */
+    .hero-section .section-content {
+        gap: 50px;
+        text-align: center;
+        padding: 30px 20px 20px;
+        flex-direction: column-reverse;
+        justify-content: center;
+    }
+
+    .hero-section .hero-details .subtitle,
+    .hero-section .hero-details .description {
+        max-width: 100%;
+    }
+
+    /* CTA BUTTONS */
+    .hero-section .buttons {
+        justify-content: center;
+    }
+
+    /* HERO IMAGE */
+    .hero-section .hero-image-wrapper {
+        max-width: 270px;
+        margin-right: 0;
+    }
+}
+
+
+/* SMALL MOBILE SCREENS */
+@media screen and (max-width: 480px) {
+
+    :root {
+        --font-size-xl: 1.5rem;
+        --font-size-xxl: 1.8rem;
+    }
+
+    .hero-section .buttons {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero-section .buttons .button {
+        width: 180px;
+        text-align: center;
+    }
+
+    .hero-section .hero-image-wrapper {
+        max-width: 280px;
+    }
+}
